@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sol e Lua Bolos Caseiros | Confeitaria Premium</title>
+    <link rel="stylesheet" href="estilo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="main-header">
+    <div class="logo-area">
+        <img src="logo.png" alt="Logo Sol e Lua" class="logo-img" onerror="this.src='https://placehold.co/100x60?text=Logo'">
+        <span class="logo-text">Sol & Lua</span>
+    </div>
+    <nav>
+        <button class="nav-btn" data-page="home">HOME</button>
+        <button class="nav-btn" data-page="produtos">PRODUTOS</button>
+        <button class="nav-btn" data-page="contatos">CONTATOS</button>
+        <button class="nav-btn" data-page="sobre">SOBRE</button>
+        <button class="nav-btn" id="adminOpenBtn">ÁREA ADMIN</button>
+    </nav>
+    <div class="cart-icon" id="openCartBtn">
+        🛒 <span id="cartCountSpan">0</span>
+    </div>
+</div>
+
+<div class="page-container" id="app">
+    <!-- HOME section -->
+    <div id="homeSection" class="section active-section">
+        <div class="hero-banner">
+            <div class="central-logo">
+                <img src="logo.png" alt="Sol e Lua Logo" onerror="this.src='https://placehold.co/200x200?text=SOL+LUA'">
+            </div>
+            <h1 class="main-title">✨ SOL e LUA Bolos Caseiros ✨</h1>
+            <p class="slogan">"Feito com muito carinho e amor, proporcionando um sabor especial para cada ocasião."</p>
+            <p class="description">Somos a SOL e LUA Bolos Caseiros. Fabricamos suas encomendas com carinho e amor, proporcionando qualidade e sabor.</p>
+            <div class="highlight">🎂 Sob Encomenda 🎂</div>
+        </div>
+        
+        <h2 class="section-title rose">⭐ Destaques</h2>
+        <div class="products-grid" id="destaquesGrid"></div>
+        
+        <h2 class="section-title gold">🔥 Promoções Ativas</h2>
+        <div class="promo-grid" id="promocoesGridHome"></div>
+        
+        <h2 class="section-title">🍰 Nossa Galeria</h2>
+        <div class="gallery-grid" id="galleryHomeGrid"></div>
+    </div>
+
+    <!-- PRODUTOS section -->
+    <div id="produtosSection" class="section">
+        <h2 class="section-title">🍰 Nossos Bolos & Delícias</h2>
+        <div class="products-grid" id="produtosLista"></div>
+    </div>
+
+    <!-- CONTATOS -->
+    <div id="contatosSection" class="section">
+        <div class="contact-card">
+            <h3>📞 Atendimento WhatsApp:</h3>
+            <p><strong>(32) 99119-8222</strong></p>
+            <p>📸 Instagram: <strong>@soleluaboloscaseiros</strong></p>
+            <p>📍 Endereço: Rua Toscano Bosco Budini, nº 30 - São Judas Tadeu, Juiz de Fora - MG</p>
+            <div class="contact-buttons">
+                <button id="whatsBtnContato" class="btn-primary whatsapp">WhatsApp</button>
+                <button id="instaBtnContato" class="btn-primary instagram">Instagram</button>
+            </div>
+            <div class="map-illustration">
+                🗺️ [Mapa ilustrativo - Rua Toscano Bosco Budini, 30 - Juiz de Fora - MG]
+            </div>
+        </div>
+    </div>
+
+    <!-- SOBRE -->
+    <div id="sobreSection" class="section">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>Nossa História ❤️</h2>
+                <p>Foi fundada no dia 15 de setembro de 2025. Ederlina de Miranda Neris teve o sonho de ser confeiteira, realizando esse sonho com dedicação, esforço e amor pelo que faz. Tudo começou de forma simples, mas com vontade de vencer e levar o melhor sabor e qualidade para cada cliente. Feito com amor para adoçar momentos especiais.</p>
+            </div>
+            <div class="about-image">
+                <img src="logo.png" alt="Ilustração" onerror="this.src='https://placehold.co/200x200'">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Carrinho -->
+<div id="cartModal" class="cart-modal">
+    <div class="cart-content">
+        <span class="close-modal" id="closeCartModal">&times;</span>
+        <h3>Seu Carrinho 🛍️</h3>
+        <div id="cartItemsList"></div>
+        <div class="cart-total"><strong>Subtotal: R$ <span id="subtotalCart">0.00</span></strong></div>
+        <div class="cart-total"><strong>Total: R$ <span id="totalCart">0.00</span></strong></div>
+        <hr>
+        <h4>Finalizar Pedido</h4>
+        <input type="text" id="clienteNome" placeholder="Nome completo" class="form-input">
+        <input type="tel" id="clienteTelefone" placeholder="Telefone" class="form-input">
+        <input type="text" id="clienteEndereco" placeholder="Endereço completo" class="form-input">
+        <input type="date" id="dataEntrega" class="form-input">
+        <textarea id="obsPedido" placeholder="Observações" rows="2" class="form-input"></textarea>
+        <p class="payment-info">Forma de pagamento: PIX (chave definida na loja)</p>
+        <button id="finalizarPedidoBtn" class="btn-primary">Enviar Pedido via WhatsApp</button>
+    </div>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>
